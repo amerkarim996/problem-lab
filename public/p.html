@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسألة - Eng. Amer Karim</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><b>Eng. Amer Karim</b><span>مختبر المسائل · كهربية</span></div>
+    </div>
+    <nav><a href="/">المختبر</a><a href="/archive">الأرشيف</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="out"></section>
+</main>
+<script>
+const id = new URLSearchParams(location.search).get('id') || location.pathname.split('/').pop();
+const out = document.querySelector('#out');
+const NAMES = { V: 'فرق الجهد', I: 'شدة التيار', R: 'المقاومة', P: 'القدرة', E: 'الطاقة', Q: 'الشحنة', t: 'الزمن', C: 'السعة' };
+fetch('/api/p/' + encodeURIComponent(id)).then((r) => r.json()).then((d) => {
+  if (!d.ok) { out.innerHTML = '<div class="card"><div class="err">المسألة مش موجودة.</div></div>'; return; }
+  const p = d.problem;
+  const card = document.createElement('section');
+  card.className = 'card';
+  const h = document.createElement('h1');
+  h.textContent = 'مسألة محفوظة';
+  h.style.fontSize = '22px';
+  const q = document.createElement('p');
+  q.className = 'sub';
+  q.textContent = p.text;
+  const law = document.createElement('div');
+  law.className = 'law';
+  law.textContent = p.law;
+  const ans = document.createElement('div');
+  ans.className = 'answer';
+  ans.textContent = p.display + ' ' + p.unit;
+  const ol = document.createElement('ol');
+  ol.className = 'steps';
+  (p.steps || []).forEach((s) => { const li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = `المطلوب: ${p.targetName || ''} · ${d.views || 0} مشاهدة · ${new Date(p.created).toLocaleString('ar-EG')}`;
+  card.appendChild(h); card.appendChild(q); card.appendChild(law); card.appendChild(ans); card.appendChild(ol); card.appendChild(meta);
+  out.appendChild(card);
+});
+</script>
+</body>
+</html>

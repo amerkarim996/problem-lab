@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر المسائل - Eng. Amer Karim</title>
+<meta name="description" content="اكتب مسألة الكهربية بمعطياتها، والسيرفر يحلها بخطواتها ويحفظها في أرشيف بلينك ثابت.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div><b>Eng. Amer Karim</b><span>مختبر المسائل · كهربية</span></div>
+    </div>
+    <nav><a href="/">المختبر</a><a href="/archive">الأرشيف</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <h1>مختبر المسائل</h1>
+  <p class="sub">اكتب المسألة بمعطياتها بالوحدات، اختار المطلوب، والسيرفر يحسبها بخطواتها ويحفظها في أرشيف بلينك ثابت تقدر تبعته لأي حد.</p>
+
+  <div class="stats" id="stats"></div>
+
+  <section class="card">
+    <label for="text">نص المسألة</label>
+    <textarea id="text" placeholder="مثال: مقاومة ٥ أوم يمر بها تيار ٢ أمبير، احسب فرق الجهد بين طرفيها."></textarea>
+    <div class="examples" id="examples">
+      <button type="button" data-t="مقاومة 5 أوم يمر بها تيار 2 أمبير، احسب فرق الجهد بين طرفيها." data-g="V">فرق الجهد</button>
+      <button type="button" data-t="مقاومتان 4 أوم و 6 أوم على التوازي، احسب المقاومة المكافئة." data-g="R">توازي مقاومتين</button>
+      <button type="button" data-t="فرق الجهد 12 فولت وشدة التيار 3 أمبير، احسب القدرة." data-g="P">القدرة</button>
+      <button type="button" data-t="تيار 2 أمبير يمر لمدة 5 ثواني، احسب كمية الشحنة." data-g="Q">الشحنة</button>
+    </div>
+    <div class="row">
+      <div>
+        <label for="target">المطلوب</label>
+        <select id="target">
+          <option value="V">فرق الجهد (فولت)</option>
+          <option value="I">شدة التيار (أمبير)</option>
+          <option value="R">المقاومة (أوم)</option>
+          <option value="P">القدرة (وات)</option>
+          <option value="E">الطاقة (جول)</option>
+          <option value="Q">الشحنة (كولوم)</option>
+          <option value="t">الزمن (ثانية)</option>
+          <option value="C">سعة المكثف (فاراد)</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button id="go" style="width:100%">احسب واحفظ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="out"></section>
+
+  <footer>كل مسألة بتتحسب على السيرفر وبتتحفظ في أرشيف عام. مفيش حساب ولا تسجيل دخول.</footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
