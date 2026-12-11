@@ -15,9 +15,8 @@ async function loadStats() {
     if (!d.ok) return;
     const box = $('#stats');
     box.innerHTML = '';
-    box.appendChild(el('div', '', ''));
-    const a = el('div', ''); a.innerHTML = `<b>${d.problems}</b> مسألة محفوظة`;
-    const b = el('div', ''); b.innerHTML = `<b>${d.views}</b> مشاهدة`;
+    const a = el('div', 'stat'); a.innerHTML = `<b>${d.problems}</b><span>مسألة محفوظة</span>`;
+    const b = el('div', 'stat'); b.innerHTML = `<b>${d.views}</b><span>مشاهدة</span>`;
     box.appendChild(a); box.appendChild(b);
   } catch (e) {}
 }

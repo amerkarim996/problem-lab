@@ -19,8 +19,10 @@ label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 textarea,select,input[type=text]{width:100%;background:#0b1a2e;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px 14px;font:inherit;font-size:15px}
 textarea{min-height:110px;resize:vertical}
 textarea:focus,select:focus,input:focus{outline:2px solid rgba(245,166,35,.45);border-color:var(--amber)}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:flex-end}
 .row>*{flex:1 1 220px}
+.row .act{flex:0 0 auto}
+.row .act button{width:auto;min-width:170px}
 button{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#221600;border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;font-size:15px}
 button:disabled{opacity:.6;cursor:progress}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
@@ -32,9 +34,10 @@ ol.steps li{margin-bottom:6px}
 .chip{background:#0b1a2e;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--muted)}
 .note{background:rgba(255,123,123,.08);border:1px solid rgba(255,123,123,.3);color:#ffc9c9;border-radius:11px;padding:10px 12px;margin-top:10px;font-size:14px}
 .err{background:rgba(255,123,123,.1);border:1px solid rgba(255,123,123,.35);color:#ffd0d0;border-radius:11px;padding:12px;margin-top:12px}
-.stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:0 0 18px}
-.stats b{color:var(--text);font-size:18px;display:block}
-.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:0 0 18px}
+.stat{display:flex;align-items:baseline;gap:7px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:7px 14px}
+.stat b{color:var(--amber);font-size:17px;font-weight:800}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;margin-bottom:4px}
 .examples button{background:#0b1a2e;border:1px solid var(--line);color:var(--muted);font-weight:500;font-size:13px;padding:8px 12px}
 .examples button:hover{color:var(--amber);border-color:var(--amber)}
 .share{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
